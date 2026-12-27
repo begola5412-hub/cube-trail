@@ -9,7 +9,6 @@ class $modify(CubeTrailPlayer, PlayerObject) {
         float m_hue = 0.0f;
     };
 
-    // Вспомогательная функция перевода HSV в RGB для плавной радуги
     static ccColor3B hsvToRgb(float h, float s, float v) {
         float c = v * s;
         float x = c * (1.0f - std::fabs(std::fmod(h / 60.0f, 2.0f) - 1.0f));
@@ -41,16 +40,22 @@ class $modify(CubeTrailPlayer, PlayerObject) {
         if (!m_regularTrail) return;
 
         if (isCubeMode()) {
-            // Принудительно активируем шлейф в режиме куба
+            // Запускаем генерацию точек шлейфа (без этого линия не рисуется)
+            this->activateStreak();
             m_regularTrail->setVisible(true);
-            m_regularTrail->setStroke(14.0f); // Ширина красивого плотного трейла
+            m_regularTrail->setStroke(14.0f);
 
-            // Плавно меняем оттенок (скорость перелива — 180 градусов в секунду)
             m_fields->m_hue = std::fmod(m_fields->m_hue + dt * 180.0f, 360.0f);
             ccColor3B rainbowColor = hsvToRgb(m_fields->m_hue, 0.85f, 1.0f);
 
             m_regularTrail->setColor(rainbowColor);
-            m_regularTrail->setOpacity(230);
+            m_regularTrail->setOpacity(255);
         }
+    }
+
+    // Не даём игре отключать шлейф при прыжках и падениях в режиме куба
+    void deactivateStreak(bool stop) {
+        if (isCubeMode()) return;
+        PlayerObject::deactivateStreak(stop);
     }
 };
