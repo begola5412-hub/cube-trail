@@ -1,12 +1,12 @@
 {
 	"geode": "6.2.0",
 	"gd": {
-		"win": "2.2091",
-		"android": "2.2091"
+		"win": "2.2081",
+		"android": "2.2081"
 	},
 	"id": "custom.cube-rainbow-trail",
 	"name": "Cube Rainbow Trail",
-	"version": "v1.0.0",
+	"version": "v1.0.1",
 	"developer": "You",
 	"description": "Красивый плавный радужный трейл только в режиме кубика."
 }
