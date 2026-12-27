@@ -40,9 +40,8 @@ class $modify(CubeTrailPlayer, PlayerObject) {
         if (!m_regularTrail) return;
 
         if (isCubeMode()) {
-            // Запускаем генерацию точек шлейфа (без этого линия не рисуется)
-            this->activateStreak();
             m_regularTrail->setVisible(true);
+            m_regularTrail->resumeStroke();
             m_regularTrail->setStroke(14.0f);
 
             m_fields->m_hue = std::fmod(m_fields->m_hue + dt * 180.0f, 360.0f);
@@ -51,11 +50,5 @@ class $modify(CubeTrailPlayer, PlayerObject) {
             m_regularTrail->setColor(rainbowColor);
             m_regularTrail->setOpacity(255);
         }
-    }
-
-    // Не даём игре отключать шлейф при прыжках и падениях в режиме куба
-    void deactivateStreak(bool stop) {
-        if (isCubeMode()) return;
-        PlayerObject::deactivateStreak(stop);
     }
 };
